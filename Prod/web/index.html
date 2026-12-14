@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AsiStantAI — личный кабинет руководителя</title>
+<meta name="description" content="AsiStantAI — боевой кабинет руководителя: лента решений, протоколы встреч, календарь поручений, чат с командой.">
+<link rel="icon" href="/web/assets/favicon.ico" sizes="any">
+<link rel="icon" href="/web/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/web/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#A63A2B">
+<link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+
+<div id="loginView" class="login hidden">
+  <section class="login-brand">
+    <div>
+      <div class="brand-row">
+        <img src="/web/assets/favicon.svg" alt="AsiStantAI">
+        <div>
+          <div class="brand-name">AsiStantAI</div>
+          <div class="brand-tag">личный кабинет руководителя</div>
+        </div>
+      </div>
+      <div class="login-hero">
+        <img class="login-portrait" src="/web/assets/asya.jpg" alt="Ася">
+        <div>
+          <h1>Ася на связи.<br>Решения — за вами.</h1>
+          <p>Цифровой помощник уже разобрал почту и протоколы встреч. Вам остаётся проверить черновики и утвердить поручения.</p>
+        </div>
+      </div>
+      <ul class="login-points">
+        <li><span class="tick" data-icon="check"></span><span>Лента писем с готовыми черновиками и источниками — 0 автоотправок</span></li>
+        <li><span class="tick" data-icon="check"></span><span>Протоколы встреч: поручения, сроки, статусы и календарь</span></li>
+        <li><span class="tick" data-icon="check"></span><span>Чат с командой, CRM, каналы и журнал действий в одном окне</span></li>
+      </ul>
+    </div>
+    <div class="login-foot">AsiStantAI · рабочая версия · доступ только по логину и паролю</div>
+  </section>
+  <section class="login-panel">
+    <form id="loginForm" class="login-card" autocomplete="on" novalidate>
+      <h2>Вход в кабинет</h2>
+      <p class="sub">Введите логин и пароль, выданные администратором системы.</p>
+      <div id="loginError" class="login-error hidden" role="alert"></div>
+      <label class="field">
+        <span>Логин</span>
+        <input class="input" id="loginInput" name="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </label>
+      <label class="field">
+        <span>Пароль</span>
+        <input class="input" id="passwordInput" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn primary block" id="loginSubmit" type="submit">Войти в кабинет</button>
+      <div class="login-note">
+        <span data-icon="lock"></span>
+        <span>Пароль хранится только в виде криптографического хеша. Сессия защищена HttpOnly-cookie. <a href="/m/">Мобильная версия →</a></span>
+      </div>
+    </form>
+  </section>
+</div>
+
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="side-brand">
+      <img src="/web/assets/favicon.svg" alt="">
+      <div>
+        <div class="name">AsiStantAI</div>
+        <div class="tag">кабинет руководителя</div>
+      </div>
+    </div>
+    <div class="side-profile">
+      <div class="avatar-initial" id="avatarInitial">И</div>
+      <div class="who">
+        <b id="profileName">Руководитель</b>
+        <span id="profileRole">AsiStantAI</span>
+      </div>
+    </div>
+    <nav class="nav" id="mainNav">
+      <button class="nav-btn" data-route="overview"><span class="icon" data-icon="overview"></span><span class="n-label">Обзор</span></button>
+      <button class="nav-btn" data-route="feed"><span class="icon" data-icon="inbox"></span><span class="n-label">Лента</span><span class="n-badge" id="navFeedBadge" hidden></span></button>
+      <button class="nav-btn" data-route="protocols"><span class="icon" data-icon="checklist"></span><span class="n-label">Протоколы</span><span class="n-badge" id="navProtoBadge" hidden></span></button>
+      <button class="nav-btn" data-route="calendar"><span class="icon" data-icon="calendar"></span><span class="n-label">Календарь</span></button>
+      <button class="nav-btn" data-route="chat"><span class="icon" data-icon="chat"></span><span class="n-label">Чат</span><span class="n-badge" id="navChatBadge" hidden></span></button>
+      <button class="nav-btn" data-route="crm"><span class="icon" data-icon="crm"></span><span class="n-label">CRM</span></button>
+      <button class="nav-btn" data-route="channels"><span class="icon" data-icon="channels"></span><span class="n-label">Каналы</span></button>
+      <button class="nav-btn" data-route="journal"><span class="icon" data-icon="journal"></span><span class="n-label">Журнал</span></button>
+      <button class="nav-btn" data-route="econ"><span class="icon" data-icon="econ"></span><span class="n-label">Экономика</span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="side-status"><span class="dot" id="engineDot"></span><span id="engineStatus">Проверяем движок…</span></div>
+      <div class="side-links">
+        <button class="btn sm ghost" id="openPasswordBtn" type="button"><span class="icon" data-icon="key"></span>Пароль</button>
+        <button class="btn sm ghost" id="logoutBtn" type="button"><span class="icon" data-icon="logout"></span>Выйти</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="titles">
+        <h1 id="pageTitle">Обзор</h1>
+        <div class="sub" id="pageSub">Сводка дня</div>
+      </div>
+      <div class="top-actions">
+        <span class="date-chip" id="todayChip"></span>
+        <button class="btn sm" id="refreshBtn" type="button" title="Обновить данные"><span class="icon" data-icon="refresh"></span>Обновить</button>
+      </div>
+    </header>
+    <div class="banner hidden" id="pwBanner">
+      <span class="icon" data-icon="alert"></span>
+      <span>Вы вошли с начальным паролем. Смените его, чтобы защитить кабинет.</span>
+      <button class="btn sm" id="bannerPasswordBtn" type="button">Сменить пароль</button>
+    </div>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/web/app.js"></script>
+</body>
+</html>

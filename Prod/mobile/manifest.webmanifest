@@ -1,0 +1,58 @@
+{
+  "name": "AsiStantAI — мобильный кабинет",
+  "short_name": "AsiStantAI",
+  "description": "Рабочий кабинет руководителя: черновики ответов, поручения, календарь и переписка — под контролем человека.",
+  "id": "/m/",
+  "start_url": "/m/",
+  "scope": "/m/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ru",
+  "dir": "ltr",
+  "theme_color": "#A63A2B",
+  "background_color": "#F7EDDD",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/m/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/m/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/m/assets/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/m/assets/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Лента",
+      "url": "/m/#/feed",
+      "icons": [{ "src": "/m/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "План",
+      "url": "/m/#/plan",
+      "icons": [{ "src": "/m/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Чат",
+      "url": "/m/#/chat",
+      "icons": [{ "src": "/m/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

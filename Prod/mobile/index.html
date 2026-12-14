@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>AsiStantAI — Ася</title>
+<meta name="description" content="AsiStantAI — мобильный кабинет руководителя: лента решений, протоколы, календарь, чат.">
+<meta name="theme-color" content="#A63A2B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ася">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/m/manifest.webmanifest">
+<link rel="icon" href="/m/assets/favicon.ico" sizes="any">
+<link rel="icon" href="/m/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/m/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/m/styles.css">
+</head>
+<body>
+
+<div id="loginView" class="m-login hidden">
+  <div class="brand">
+    <img src="/m/assets/favicon.svg" alt="">
+    <div><b>AsiStantAI</b><span>мобильный кабинет руководителя</span></div>
+  </div>
+  <div class="hero">
+    <img src="/m/assets/asya.jpg" alt="Ася">
+    <h1>Ася на связи.<br>Решения — за вами.</h1>
+    <p>Черновики писем, протоколы встреч и поручения — всегда под рукой.</p>
+  </div>
+  <form id="loginForm" class="card" autocomplete="on" novalidate>
+    <div id="loginError" class="login-error hidden" role="alert"></div>
+    <label class="field"><span>Логин</span>
+      <input class="input" id="loginInput" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    </label>
+    <label class="field"><span>Пароль</span>
+      <input class="input" id="passwordInput" type="password" autocomplete="current-password" required>
+    </label>
+    <button class="btn primary block" id="loginSubmit" type="submit">Войти</button>
+    <div class="note">Доступ только для руководителя. <a href="/">Веб-версия →</a></div>
+  </form>
+  <div class="note" id="loginOffline"></div>
+</div>
+
+<div id="appView" class="m-app hidden">
+  <header class="m-top">
+    <img class="logo" src="/m/assets/favicon.svg" alt="">
+    <div class="titles">
+      <h1 id="mTitle">Обзор</h1>
+      <div class="sub" id="mSub">Сводка дня</div>
+    </div>
+    <button class="m-icon-btn" id="mRefresh" type="button" aria-label="Обновить"><span class="icon" data-icon="refresh"></span></button>
+  </header>
+  <div id="offlineBar" class="m-offline hidden">Нет сети — проверьте подключение</div>
+  <main id="mView" class="m-view"></main>
+  <nav class="tabbar" id="tabbar">
+    <button class="tab" data-tab="overview" type="button"><span class="t-ico"><span class="icon" data-icon="overview"></span></span><span>Обзор</span></button>
+    <button class="tab" data-tab="feed" type="button"><span class="t-ico"><span class="icon" data-icon="inbox"></span><span class="tb-badge hidden" id="tbFeedBadge"></span></span><span>Лента</span></button>
+    <button class="tab" data-tab="plan" type="button"><span class="t-ico"><span class="icon" data-icon="calendar"></span><span class="tb-badge hidden" id="tbPlanBadge"></span></span><span>План</span></button>
+    <button class="tab" data-tab="chat" type="button"><span class="t-ico"><span class="icon" data-icon="chat"></span><span class="tb-badge hidden" id="tbChatBadge"></span></span><span>Чат</span></button>
+    <button class="tab" data-tab="more" type="button"><span class="t-ico"><span class="icon" data-icon="more"></span></span><span>Ещё</span></button>
+  </nav>
+</div>
+
+<div id="sheet" class="sheet hidden"></div>
+<div id="confirmRoot"></div>
+<div id="toast" class="m-toast" role="status"></div>
+<script src="/m/app.js"></script>
+</body>
+</html>
