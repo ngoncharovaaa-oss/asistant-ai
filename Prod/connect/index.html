@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AsiStantAI — мои каналы</title>
+<meta name="description" content="AsiStantAI — подключите свои почту, Zoom, Телемост и Telegram: личная рабочая область в браузере.">
+<link rel="icon" href="/web/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/web/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/web/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#A63A2B">
+<link rel="stylesheet" href="/connect/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="/connect/">
+      <img src="/web/assets/favicon.svg" alt="">
+      <span>
+        <span class="brand-name">AsiStantAI</span>
+        <span class="brand-tag" data-i18n="brandTag">мои каналы</span>
+      </span>
+    </a>
+    <a class="top-link" href="/" data-i18n="topLink">Кабинет руководителя →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="globalError" class="alert hidden" role="alert"></div>
+
+  <section class="onboarding" id="onboarding">
+    <div class="onboard-card">
+      <div class="onboard-art">
+        <img id="onboardArt" src="/web/assets/asya.jpg" alt="Ася">
+        <div class="onboard-art-badge"><span class="brand-name">AsiStantAI</span><span data-i18n="onboardBadge">личная рабочая область</span></div>
+      </div>
+      <div class="onboard-main">
+        <span class="eyebrow" data-i18n="eyebrow">Личная рабочая область</span>
+        <h1 id="onboardTitle" data-i18n="onboardTitle">Создайте аккаунт</h1>
+        <p class="onboard-lead" id="onboardLead" data-i18n="onboardLead">Выберите аватар и язык, придумайте логин с паролем — а после регистрации подключите почту, Telegram, Zoom и Телемост.</p>
+
+        <div class="onboard-lang">
+          <span class="field-label" data-i18n="languageLabel">Язык</span>
+          <div class="lang-switch" role="group" aria-label="Язык">
+            <button type="button" class="lang-btn active" data-lang="ru">Русский</button>
+            <button type="button" class="lang-btn" data-lang="en">English</button>
+          </div>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Вход или регистрация">
+          <button type="button" class="auth-tab active" id="tabRegister" role="tab" aria-selected="true" data-i18n="tabRegister">Регистрация</button>
+          <button type="button" class="auth-tab" id="tabLogin" role="tab" aria-selected="false" data-i18n="tabLogin">Вход</button>
+        </div>
+
+        <form id="authForm" class="form" novalidate>
+          <div class="avatar-pick" id="avatarPick">
+            <span class="field-label" id="avatarLabel" data-i18n="avatarLabel">Аватар</span>
+            <div class="avatar-options" role="radiogroup" aria-labelledby="avatarLabel">
+              <button type="button" class="avatar-opt active" id="avatarAsya" role="radio" aria-checked="true" data-avatar="asya">
+                <img src="/web/assets/asya.jpg" alt="">
+                <span data-i18n="avatarAsya">Ася</span>
+              </button>
+              <button type="button" class="avatar-opt" id="avatarCustom" role="radio" aria-checked="false" data-avatar="custom">
+                <span class="avatar-opt-thumb" id="avatarCustomThumb">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+                </span>
+                <span data-i18n="avatarCustom">Своё фото</span>
+              </button>
+            </div>
+            <input class="visually-hidden" id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp">
+            <p class="avatar-hint" id="avatarHint" data-i18n="avatarHint">Своё фото — JPG, PNG или WebP: оно обрежется до квадрата и сохранится только в вашем аккаунте.</p>
+          </div>
+          <div class="row-2">
+            <label class="field">
+              <span data-i18n="loginLabel">Логин или email</span>
+              <input class="input" id="authLogin" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" placeholder="anna@example.ru">
+            </label>
+            <label class="field">
+              <span data-i18n="passwordLabel">Пароль</span>
+              <input class="input" id="authPassword" name="password" type="password" autocomplete="new-password" maxlength="200" placeholder="минимум 8 символов" data-i18n-ph="authPasswordPh">
+            </label>
+          </div>
+          <div class="form-msg hidden" id="authMsg" role="alert"></div>
+          <div class="actions">
+            <button class="btn primary big" id="authSubmit" type="submit">Зарегистрироваться</button>
+          </div>
+          <p class="hint" id="afterRegHint" data-i18n="afterRegHint">После регистрации откроется рабочая область: почта, Telegram, Zoom и Телемост.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="workspace" class="hidden">
+
+    <section class="hero">
+      <div class="hero-text">
+        <span class="eyebrow" data-i18n="eyebrow">Личная рабочая область</span>
+        <h1 data-i18n="workspaceTitle">Подключите свои каналы</h1>
+        <p data-i18n="workspaceLead">Добавьте почту, ссылки Zoom и Телемоста, Telegram-бота — Ася сможет принимать ваши письма, готовить черновики и присылать уведомления. Данные хранятся в личной рабочей области и доступны с любого устройства после входа в аккаунт.</p>
+        <div class="hero-chips" id="heroChips" aria-live="polite"></div>
+      </div>
+      <div class="hero-side">
+        <img class="hero-photo" id="heroPhoto" src="/web/assets/asya.jpg" alt="Ася">
+      </div>
+    </section>
+
+    <section class="card account-card" id="accountCard">
+      <div class="account-top">
+        <img class="account-avatar" id="accountAvatar" src="/web/assets/asya.jpg" alt="">
+        <div class="account-info">
+          <div class="saved-title"><span class="chip green"><span class="dot"></span><span data-i18n="signedIn">Вы вошли</span></span><span id="accountLogin"></span></div>
+          <p class="card-sub" data-i18n="accountSubAuthed">Рабочая область привязана к аккаунту — каналы и ссылки доступны с любого устройства после входа.</p>
+        </div>
+        <button class="btn danger" id="accountLogout" type="button" data-i18n="logout">Выйти</button>
+      </div>
+      <div class="account-tools">
+        <div class="tool">
+          <span class="tool-label" id="accAvatarLabel" data-i18n="avatarLabel">Аватар</span>
+          <div class="tool-btns" role="group" aria-labelledby="accAvatarLabel">
+            <button class="pill-btn active" id="accAvatarAsya" type="button" data-avatar="asya">
+              <img src="/web/assets/asya.jpg" alt="">
+              <span data-i18n="avatarAsya">Ася</span>
+            </button>
+            <button class="pill-btn" id="accAvatarCustom" type="button" data-avatar="custom">
+              <span class="pill-dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+              </span>
+              <span data-i18n="avatarCustom">Своё фото</span>
+            </button>
+            <input class="visually-hidden" id="accAvatarFile" type="file" accept="image/jpeg,image/png,image/webp">
+          </div>
+        </div>
+        <div class="tool">
+          <span class="tool-label" id="accLangLabel" data-i18n="languageLabel">Язык</span>
+          <div class="lang-switch" role="group" aria-labelledby="accLangLabel">
+            <button type="button" class="lang-btn active" data-lang="ru">Русский</button>
+            <button type="button" class="lang-btn" data-lang="en">English</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+
+      <section class="card" id="mailCard">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          </span>
+          <div>
+            <h2 data-i18n="mailTitle">Почта</h2>
+            <p class="card-sub" data-i18n="mailSub">IMAP и SMTP: Ася прочитает входящие и отправит утверждённые письма.</p>
+          </div>
+        </div>
+        <form id="mailboxForm" class="form" novalidate>
+          <label class="field">
+            <span data-i18n="providerLabel">Сервис</span>
+            <select class="input" id="mbProvider" name="provider"></select>
+          </label>
+          <p class="hint" id="mbProviderNote"></p>
+          <div class="row-2">
+            <label class="field">
+              <span data-i18n="addressLabel">Адрес почты</span>
+              <input class="input" id="mbAddress" name="address" type="email" placeholder="name@example.ru" autocomplete="email" autocapitalize="none" spellcheck="false">
+            </label>
+            <label class="field">
+              <span data-i18n="passwordAppLabel">Пароль приложения</span>
+              <input class="input" id="mbPassword" name="password" type="password" placeholder="не обычный пароль" autocomplete="new-password" data-i18n-ph="passwordAppPh">
+            </label>
+          </div>
+          <div class="row-2">
+            <label class="field">
+              <span><span data-i18n="labelLabel">Подпись</span> <em data-i18n="optional">необязательно</em></span>
+              <input class="input" id="mbLabel" name="label" maxlength="80" placeholder="Рабочая почта" data-i18n-ph="labelPh">
+            </label>
+            <label class="field">
+              <span><span data-i18n="fromNameLabel">Имя отправителя</span> <em data-i18n="optional">необязательно</em></span>
+              <input class="input" id="mbFromName" name="from_name" maxlength="120" placeholder="Анна" data-i18n-ph="fromNamePh">
+            </label>
+          </div>
+          <div id="mbCustom" class="row-2 hidden">
+            <label class="field">
+              <span data-i18n="imapLabel">IMAP-сервер</span>
+              <input class="input" id="mbImapHost" placeholder="imap.example.ru" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="field">
+              <span data-i18n="smtpLabel">SMTP-сервер</span>
+              <input class="input" id="mbSmtpHost" placeholder="smtp.example.ru" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="field">
+              <span data-i18n="imapPortLabel">Порт IMAP</span>
+              <input class="input" id="mbImapPort" type="number" min="1" max="65535" value="993">
+            </label>
+            <label class="field">
+              <span data-i18n="smtpPortLabel">Порт SMTP</span>
+              <input class="input" id="mbSmtpPort" type="number" min="1" max="65535" value="465">
+            </label>
+          </div>
+          <div class="form-msg hidden" id="mbMsg" role="alert"></div>
+          <div class="actions">
+            <button class="btn primary" id="mbSubmit" type="submit" data-i18n="mbSubmit">Проверить и добавить</button>
+          </div>
+        </form>
+        <div class="list-head">
+          <h3 data-i18n="myMailboxes">Мои ящики</h3>
+          <span class="muted small" id="mbCount"></span>
+        </div>
+        <div id="mbList" class="list"></div>
+      </section>
+
+      <section class="card" id="tgCard">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2.5L11.5 20 21 4Z"/><path d="m9 13.5 6-5.5"/></svg>
+          </span>
+          <div>
+            <h2>Telegram</h2>
+            <p class="card-sub" data-i18n="tgSub">Бот будет присылать уведомления о черновиках и принимать команды.</p>
+          </div>
+        </div>
+        <div id="tgStatus" class="saved-box hidden"></div>
+        <details class="howto">
+          <summary data-i18n="tgHowto">Как получить токен</summary>
+          <ol>
+            <li data-i18n="tgStep1">Откройте @BotFather в Telegram и отправьте команду /newbot.</li>
+            <li data-i18n="tgStep2">Задайте имя и username бота — BotFather пришлёт токен вида 123456789:AA…</li>
+            <li data-i18n="tgStep3">Скопируйте токен сюда и нажмите «Проверить и подключить».</li>
+            <li data-i18n="tgStep4">Напишите своему боту /start — chat_id определится автоматически.</li>
+          </ol>
+        </details>
+        <form id="tgForm" class="form" novalidate>
+          <div id="tgFields">
+            <label class="field">
+              <span data-i18n="tgTokenLabel">Токен бота</span>
+              <input class="input" id="tgToken" name="token" type="password" placeholder="123456789:AA…" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="field">
+              <span><span>chat_id</span> <em data-i18n="optional">необязательно</em></span>
+              <input class="input" id="tgChat" name="chat_id" placeholder="определится сам, если боту написать" autocomplete="off" spellcheck="false" data-i18n-ph="tgChatPh">
+            </label>
+          </div>
+          <div class="actions" id="tgNewActions">
+            <button class="btn primary" id="tgSubmit" type="submit" data-i18n="tgConnect">Проверить и подключить</button>
+          </div>
+          <div class="actions hidden" id="tgSavedActions">
+            <button class="btn" id="tgCheck" type="button" data-i18n="tgCheck">Проверить</button>
+            <button class="btn danger" id="tgDelete" type="button" data-i18n="tgDisconnect">Отключить</button>
+          </div>
+          <div class="form-msg hidden" id="tgMsg" role="alert"></div>
+        </form>
+      </section>
+
+      <section class="card" id="zoomCard">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3"/></svg>
+          </span>
+          <div>
+            <h2>Zoom</h2>
+            <p class="card-sub" data-i18n="zoomSub">Постоянная ссылка на вашу комнату — Ася вставит её в приглашения на встречи.</p>
+          </div>
+        </div>
+        <div id="zoomStatus" class="saved-box hidden"></div>
+        <form id="zoomForm" class="form" novalidate>
+          <label class="field">
+            <span data-i18n="zoomLinkLabel">Ссылка на комнату</span>
+            <input class="input" id="zoomLink" name="link" type="url" placeholder="https://zoom.us/j/12345678901" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="form-msg hidden" id="zoomMsg" role="alert"></div>
+          <div class="actions">
+            <button class="btn primary" id="zoomSave" type="submit" data-i18n="linkSave">Сохранить ссылку</button>
+            <button class="btn danger hidden" id="zoomDelete" type="button" data-i18n="linkDelete">Удалить ссылку</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" id="telemostCard">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12" r="3"/><path d="M8 6.5 9 5h6l1 1.5"/></svg>
+          </span>
+          <div>
+            <h2 data-i18n="telemostTitle">Телемост</h2>
+            <p class="card-sub" data-i18n="telemostSub">Постоянная комната в Яндекс Телемосте для встреч и созвонов команды.</p>
+          </div>
+        </div>
+        <div id="telemostStatus" class="saved-box hidden"></div>
+        <form id="telemostForm" class="form" novalidate>
+          <label class="field">
+            <span data-i18n="telemostLinkLabel">Ссылка на встречу</span>
+            <input class="input" id="telemostLink" name="link" type="url" placeholder="https://telemost.yandex.ru/j/12345678901234" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="form-msg hidden" id="telemostMsg" role="alert"></div>
+          <div class="actions">
+            <button class="btn primary" id="telemostSave" type="submit" data-i18n="linkSave">Сохранить ссылку</button>
+            <button class="btn danger hidden" id="telemostDelete" type="button" data-i18n="linkDelete">Удалить ссылку</button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+
+    <footer class="foot">
+      <span><span data-i18n="footerNote">AsiStantAI · рабочая версия · пароли и токены хранятся в защищённой рабочей области на сервере и нигде не показываются.</span> <a href="/m/" data-i18n="footerMobile">Мобильная версия кабинета →</a></span>
+    </footer>
+  </div>
+</main>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="/connect/app.js"></script>
+</body>
+</html>

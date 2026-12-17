@@ -7,7 +7,9 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
+import threading
 import time
 from pathlib import Path
 
@@ -190,3 +192,202 @@ class AuthStore:
         if not hmac.compare_digest(sub.lower(), self.login.lower()):
             return None
         return sub
+
+
+class ConnectAccountStore:
+    """Аккаунты пользователей публичной страницы /connect/.
+
+    Хранит логин, PBKDF2-хеш пароля и идентификатор рабочей области;
+    сессия — подписанная HMAC-cookie со своим сроком и отзывом по epoch.
+    """
+
+    SESSION_TTL = 30 * 24 * 3600
+    MIN_PASSWORD = 8
+    MAX_PASSWORD = 200
+    LANGS = ("ru", "en")
+    AVATARS = ("asya", "custom")
+    _LOGIN_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._@+-]{2,63}$")
+
+    def __init__(self, data_dir: Path, secret: bytes | None = None):
+        self.data_dir = data_dir
+        data_dir.mkdir(parents=True, exist_ok=True)
+        self.path = data_dir / "connect_accounts.json"
+        self.secret_path = data_dir / "secret.key"
+        self._lock = threading.RLock()
+        self._secret = secret or self._load_secret()
+        self._dummy_hash = hash_password(secrets.token_urlsafe(16))
+        self.users = self._load()
+
+    def _load_secret(self) -> bytes:
+        if self.secret_path.exists():
+            value = self.secret_path.read_text(encoding="utf-8").strip()
+            if value:
+                try:
+                    return bytes.fromhex(value)
+                except ValueError:
+                    pass
+        secret = secrets.token_bytes(32)
+        self.secret_path.write_text(secret.hex(), encoding="utf-8")
+        self._restrict(self.secret_path)
+        return secret
+
+    @staticmethod
+    def _restrict(path: Path) -> None:
+        try:
+            os.chmod(path, 0o600)
+        except OSError:
+            pass
+
+    def _load(self) -> dict:
+        if not self.path.exists():
+            return {}
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            return {}
+        users = data.get("users") if isinstance(data, dict) else None
+        return users if isinstance(users, dict) else {}
+
+    def _save(self) -> None:
+        tmp = self.path.with_suffix(".tmp")
+        tmp.write_text(
+            json.dumps({"users": self.users}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        self._restrict(tmp)
+        os.replace(tmp, self.path)
+
+    @staticmethod
+    def normalize(login: str) -> str:
+        value = (login or "").strip()
+        if not ConnectAccountStore._LOGIN_RE.match(value):
+            return ""
+        return value.lower()
+
+    @staticmethod
+    def normalize_lang(lang: str | None) -> str:
+        value = (lang or "").strip().lower()
+        return value if value in ConnectAccountStore.LANGS else "ru"
+
+    @staticmethod
+    def normalize_avatar(avatar: str | None) -> str:
+        value = (avatar or "").strip().lower()
+        return value if value in ConnectAccountStore.AVATARS else "asya"
+
+    def register(
+        self,
+        login: str,
+        password: str,
+        adopt_ws: str = "",
+        lang: str = "ru",
+        avatar: str = "asya",
+        avatar_v: str = "",
+    ) -> tuple[dict | None, str]:
+        key = self.normalize(login)
+        if not key:
+            return None, "bad_login"
+        password = password or ""
+        if len(password) < self.MIN_PASSWORD:
+            return None, "password_too_short"
+        if len(password) > self.MAX_PASSWORD:
+            return None, "password_too_long"
+        if password.strip().lower() == key:
+            return None, "password_same"
+        with self._lock:
+            if key in self.users:
+                return None, "login_taken"
+            used = {str(u.get("ws") or "") for u in self.users.values()}
+            ws = adopt_ws if adopt_ws and adopt_ws not in used else secrets.token_hex(16)
+            self.users[key] = {
+                "login": login.strip(),
+                "password_hash": hash_password(password),
+                "ws": ws,
+                "session_epoch": 1,
+                "created_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                "lang": self.normalize_lang(lang),
+                "avatar": self.normalize_avatar(avatar),
+                "avatar_v": str(avatar_v or ""),
+            }
+            self._save()
+            return dict(self.users[key]), "ok"
+
+    def update_profile(
+        self,
+        login: str,
+        lang: str | None = None,
+        avatar: str | None = None,
+        avatar_v: str | None = None,
+    ) -> dict | None:
+        key = self.normalize(login)
+        with self._lock:
+            entry = self.users.get(key) if key else None
+            if not entry:
+                return None
+            if lang is not None:
+                entry["lang"] = self.normalize_lang(lang)
+            if avatar is not None:
+                entry["avatar"] = self.normalize_avatar(avatar)
+                if avatar == "asya":
+                    entry["avatar_v"] = ""
+                elif avatar_v is not None:
+                    entry["avatar_v"] = str(avatar_v)
+            self._save()
+            return dict(entry)
+
+    def authenticate(self, login: str, password: str) -> dict | None:
+        key = self.normalize(login)
+        with self._lock:
+            entry = self.users.get(key) if key else None
+            stored = entry.get("password_hash", "") if entry else self._dummy_hash
+            ok = verify_password(password or "", stored)
+            if not entry or not ok:
+                return None
+            return dict(entry)
+
+    def revoke_sessions(self, login: str) -> None:
+        key = self.normalize(login)
+        with self._lock:
+            entry = self.users.get(key)
+            if not entry:
+                return
+            entry["session_epoch"] = int(entry.get("session_epoch") or 1) + 1
+            self._save()
+
+    def sign_session(self, entry: dict, ttl: int = SESSION_TTL) -> str:
+        now = int(time.time())
+        payload = _b64e(
+            json.dumps(
+                {
+                    "sub": self.normalize(entry.get("login", "")),
+                    "iat": now,
+                    "exp": now + ttl,
+                    "v": int(entry.get("session_epoch") or 1),
+                    "n": secrets.token_hex(8),
+                },
+                separators=(",", ":"),
+            ).encode("utf-8")
+        )
+        sig = hmac.new(self._secret, payload.encode("ascii"), hashlib.sha256).hexdigest()
+        return f"{payload}.{sig}"
+
+    def verify_session(self, token: str | None) -> dict | None:
+        if not token or "." not in token:
+            return None
+        payload, _, sig = token.partition(".")
+        expected = hmac.new(self._secret, payload.encode("ascii"), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(sig, expected):
+            return None
+        try:
+            data = json.loads(_b64d(payload))
+        except Exception:
+            return None
+        if int(data.get("exp", 0)) < int(time.time()):
+            return None
+        key = str(data.get("sub") or "")
+        with self._lock:
+            entry = self.users.get(key)
+            if not entry:
+                return None
+            if int(data.get("v", 0)) != int(entry.get("session_epoch") or 1):
+                return None
+            return dict(entry)
